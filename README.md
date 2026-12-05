@@ -199,6 +199,6 @@ account it belongs to, or the history rewritten to remove it.
 
 - Pexels photography and footage: see `assets/PEXELS-CREDITS.md` and `assets/video/CREDITS.md`
   (the mosque-dome video's credit is in the former).
-- The crest, the masjid campaign photo, the Jumu'ah photo and the Maktab chalkboard photo come
-  from the trust's previous website.
+- The crest, the Jumu'ah photo and the Maktab chalkboard photo come from the trust's previous
+  website.
 - The "We are hiring" poster was AI-generated for this site.

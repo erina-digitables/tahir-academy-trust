@@ -20,9 +20,6 @@ const OUT = path.join(__dirname, '..', 'assets', 'img');
 /** slug -> { widths, fit, height? }  height only where a fixed crop is wanted. */
 const PLAN = {
   logo:                { widths: [96, 192], square: true },
-  // Portrait master at 1130x1600 — planning wider than that produced nothing,
-  // since the resize step refuses to upscale.
-  'campaign-masjid':   { widths: [640, 1130] },
   'course-maktab':     { widths: [560, 1120] },
   'course-sanatayn':   { widths: [560, 1120] },
   'course-aalimiyyah': { widths: [560, 1120] },

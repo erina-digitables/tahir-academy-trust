@@ -143,6 +143,7 @@
   --space-5xl: 160px;
 
   --space-container-max: 1152px;   /* max-w-6xl */
+  --space-measure: 40rem;          /* comfortable line length for running copy */
   --space-container-nav: 1024px;   /* max-w-5xl, the nav pill */
   --space-gutter: 24px;
   --space-margin-mobile: 24px;

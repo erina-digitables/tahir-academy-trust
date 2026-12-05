@@ -120,31 +120,85 @@
     pointer-events: none;
   }
 
-  /* Short bands (about, locations, open house) hold little copy, so the same
-     padding as a full section leaves them reading as mostly empty ground. */
-  .section--tight { padding-block: var(--space-lg); }
+  /* ---------------------------------------------------------------------------
+     SECTION HEADER
+     Every content section opens with this one block, at the container's left
+     edge: eyebrow, title, optional lead, optional actions. Where a section has
+     a side image, the header sits at the top of the left (7/12) column and the
+     image fills the right (5/12) column, top-aligned with the eyebrow.
+     ------------------------------------------------------------------------ */
+
+  .section-head { margin-bottom: var(--space-xl); }
+  .section-head:last-child { margin-bottom: 0; }
 
   @media (min-width: 768px) {
-    .section--tight { padding-block: var(--space-xl); }
+    .section-head { margin-bottom: var(--space-2xl); }
   }
 
-  /* Radial washes that keep large flat areas from going dead. On the dark
-     build these were white lifts; on ivory a white wash does nothing, so they
-     are warm gold tints instead. */
-  .glow-top {
-    background-image: radial-gradient(ellipse at top, rgb(var(--color-accent-soft) / 0.14) 0%, transparent 68%);
+  .section-title {
+    margin-top: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: rgb(var(--color-ink));
+    text-wrap: balance;
   }
 
-  .glow-center {
-    background-image: radial-gradient(ellipse at center, rgb(var(--color-accent-soft) / 0.10) 0%, transparent 62%);
+  .section-lead {
+    margin-top: var(--space-md);
+    max-width: var(--space-measure);
+    font-size: var(--text-body-md);
+    line-height: var(--leading-body);
+    color: rgb(var(--color-ink) / var(--text-body));
+  }
+
+  .section-actions {
+    margin-top: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  /* ---------------------------------------------------------------------------
+     BAND CARD
+     The two feature bands (Our approach over video, the campaign on green)
+     share one card: title on the left, a gold hairline, then copy and action.
+     ------------------------------------------------------------------------ */
+
+  .band-card {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-xl);
+  }
+
+  @media (min-width: 768px) {
+    .band-card { padding: var(--space-2xl); }
+  }
+
+  /* Side by side from 1024px, the same breakpoint as every other two-column
+     split on the page; below that the title stacks above the copy. */
+  @media (min-width: 1024px) {
+    .band-card {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: 0;
+    }
+    .band-card-head { padding-right: var(--space-xl); }
+    .band-card-body {
+      padding-left: var(--space-xl);
+      border-left: 1px solid rgb(var(--color-accent-soft));
+    }
   }
 
   /* ===========================================================================
      TYPE HELPERS
      ======================================================================== */
 
-  /* The signature move: an upright serif statement with one italic phrase
-     dropped to a lower opacity inside it. */
+  /* One italic phrase dropped to a lower opacity inside an upright serif
+     line. Kept to the hero headline only, so it reads as a single signature
+     moment rather than a tic repeated on every heading. */
   .em-soft {
     font-family: var(--font-display);
     font-style: italic;
@@ -159,10 +213,6 @@
     text-transform: uppercase;
     color: rgb(var(--color-ink) / var(--text-muted));
   }
-
-  /* Gold label. Uses --color-accent (#775a19, 6.2:1 on ivory), not the soft
-     tint — accent-soft measures 2.36:1 here and fails AA at label sizes. */
-  .label-accent { color: rgb(var(--color-accent)); }
 
   /* Green label — the default section eyebrow. 9.42:1. */
   .label-green { color: rgb(var(--color-green)); }
@@ -531,27 +581,11 @@
   .on-dark .text-strong,
   .on-dark h1, .on-dark h2, .on-dark h3 { color: rgb(var(--color-background)); }
 
-  .on-dark .text-body { color: rgb(var(--color-background) / 0.85); }
+  .on-dark .text-body,
+  .on-dark .section-lead { color: rgb(var(--color-background) / 0.85); }
   .on-dark .text-muted { color: rgb(var(--color-background) / 0.7); }
   .on-dark .label { color: rgb(var(--color-accent-soft)); }
   .on-dark .rule-h { background-color: rgb(var(--color-background) / 0.18); }
-
-  /* Italic emphasis on a dark ground — gold rather than dimmed ink. */
-  .em-soft-light {
-    font-family: var(--font-display);
-    font-style: italic;
-    color: rgb(var(--color-accent-soft));
-  }
-
-  .campaign-veil {
-    background-image: linear-gradient(
-      to top,
-      rgb(var(--color-green-deep) / 0.94) 0%,
-      rgb(var(--color-green-deep) / 0.8) 55%,
-      rgb(var(--color-green-deep) / 0.9) 100%
-    );
-    pointer-events: none;
-  }
 
   .on-dark .footer-link { color: rgb(var(--color-background) / 0.75); }
   .on-dark .footer-link:hover { color: rgb(var(--color-accent-soft)); }
@@ -625,9 +659,13 @@
      biggest lever on whether a family makes contact at all.
      ======================================================================== */
 
+  /* align-content: start — the steps sit in a row and stretch to the tallest,
+     and without it the spare height spreads between the rows inside each card,
+     leaving the three headings at different heights. */
   .step {
     position: relative;
     display: grid;
+    align-content: start;
     gap: var(--space-2xs);
     padding: var(--space-lg);
     border-radius: var(--radius-lg);
