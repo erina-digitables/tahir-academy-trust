@@ -61,8 +61,6 @@
   --color-accent: 119 90 25;          /* #775a19 gold */
   --color-accent-soft: 197 160 89;    /* #c5a059 — ornament only */
   --color-accent-pale: 244 236 220;   /* #f4ecdc — gold-tinted bands */
-  --color-warm-card: 255 235 205;     /* #ffebcd blanched almond — warm card ground, tried in
-                                          place of white glass on surfaces over bright video */
 
   --color-error: 186 26 26;           /* #ba1a1a */
 
@@ -194,19 +192,20 @@
 
   /* Measured, not guessed. Twelve frames sampled across the full 25.8s clip,
      graded exactly as the CSS grades it, compositing both gradient layers and
-     testing the darkest pixel under the copy band in every frame.
+     testing the worst pixel under the hero lead in every frame.
 
-     Sweeping the core value against that worst case:
-       0.56 -> 4.06:1   0.60 -> 4.57:1   0.64 -> 5.13:1
-       0.58 -> 4.31:1   0.62 -> 4.84:1   0.70 -> 6.04:1
-     0.62 is the lowest value clearing 4.5:1 with real margin, so it is the
-     most of the footage that can show through without failing AA somewhere in
-     the loop. Raising it further only costs visibility.
+     0.62 passed AA (4.5:1) but the copy still read as hard work over the busy
+     footage, dipping to 5.0:1 at tablet width. Worst case for the lead:
+       core / edge     375px    820px    1440px
+       0.62 / 0.34     6.12     5.03     9.04
+       0.70 / 0.42     7.17     6.22    10.42
+       0.76 / 0.48     8.04     7.18    11.43
+     0.76 is the lowest value holding AAA (7:1) at every width.
 
-     Sampling the poster frame alone gave 5.86:1 and would have been a false
-     pass — the clip has frames considerably darker than its poster. */
-  --hero-focus-core: rgb(var(--color-background) / 0.62);
-  --hero-focus-edge: rgb(var(--color-background) / 0.34);
+     Sampling the poster frame alone gives a false pass - the clip has frames
+     considerably darker than its poster. */
+  --hero-focus-core: rgb(var(--color-background) / 0.76);
+  --hero-focus-edge: rgb(var(--color-background) / 0.48);
 
   /* Grade applied to the footage itself. The old value pulled saturation down
      to 0.88, which flattened warm brass and lamplight into grey. */

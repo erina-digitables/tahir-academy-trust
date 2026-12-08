@@ -6,10 +6,9 @@
 
   /* ===========================================================================
      LIQUID GLASS
-     The gradient hairline is drawn on ::before as a 1.4px ring, masked so only
-     the padding band paints. Bright at 0% and 100%, transparent through the
-     middle — the edge appears to catch light top and bottom, like a curved
-     piece of glass.
+     Now used only for the nav pill floating over the hero footage. The
+     gradient hairline is drawn on ::before as a 1.4px ring, masked so only the
+     padding band paints.
      ======================================================================== */
 
   .liquid-glass {
@@ -22,12 +21,6 @@
     overflow: hidden;
   }
 
-  /* The 1.4px masked ring. Same technique as the dark original — a gradient
-     painted only in the padding band, via two masks composited with exclude —
-     but the stops are retuned: a bright highlight along the top edge, then a
-     soft ink hairline through the middle and bottom. On a pale ground that is
-     what reads as the edge of a piece of glass; an all-white ring would be
-     invisible. */
   .liquid-glass::before {
     content: '';
     position: absolute;
@@ -49,18 +42,11 @@
     pointer-events: none;
   }
 
-  /* Cards need overflow:hidden for the media zoom, but a hover lift then gets
-     clipped. This variant lets the shadow escape while the ::before ring still
-     follows the radius. */
-  .liquid-glass--open { overflow: visible; }
-
-  /* Warm fill — a blanched-almond ground instead of white glass, tried on the
-     "Our approach" card where a bright video sits right behind it and a
-     stark-white fill read as harsh. Same alpha as the default fill, hue only. */
-  .liquid-glass--warm { --glass-fill: rgb(var(--color-warm-card) / 0.55); }
-
   /* ===========================================================================
      LAYOUT
+     Every section is a full-width band. Neighbouring sections on the same
+     ground are divided by a hairline (.section-rule); a change of ground
+     (.band-sage, .on-dark) divides them on its own.
      ======================================================================== */
 
   .shell {
@@ -69,20 +55,20 @@
     margin-inline: auto;
   }
 
-  /* Padding stacks at section boundaries, so adjacent sections show double
-     this value as the gap between them: 64px on phones, 96px from 768px up.
-     That stays clearly larger than the 48px between a header and its own
-     content, so sections still read as separate without dead scrolling. */
   .section {
     position: relative;
     overflow: hidden;
     padding-inline: var(--space-margin-mobile);
-    padding-block: var(--space-lg);
+    padding-block: var(--space-xl);
   }
 
   @media (min-width: 768px) {
-    .section { padding-block: var(--space-xl); }
+    .section { padding-block: var(--space-2xl); }
   }
+
+  .section-rule { border-top: 1px solid rgb(var(--color-ink) / 0.1); }
+
+  .band-sage { background-color: rgb(var(--color-green-wash)); }
 
   /* ---------------------------------------------------------------------------
      HERO MEDIA
@@ -103,12 +89,8 @@
     pointer-events: none;
   }
 
-  /* Legibility pool. Concentrated behind the headline and buttons and gone by
-     the frame edges, so the footage reads at full strength around the copy
-     while the copy itself sits on a calm ground. */
-  /* The core is held flat to 34% rather than falling away immediately, so the
-     whole copy block sits on an even ground instead of the headline being
-     protected while the lines under it drift into the footage. */
+  /* Legibility pool behind the headline, lead and buttons. The core is held
+     flat before falling away, so the whole copy block sits on an even ground. */
   .hero-focus {
     background-image: radial-gradient(
       ellipse 84% 62% at 50% 47%,
@@ -122,10 +104,8 @@
 
   /* ---------------------------------------------------------------------------
      SECTION HEADER
-     Every content section opens with this one block, at the container's left
-     edge: eyebrow, title, optional lead, optional actions. Where a section has
-     a side image, the header sits at the top of the left (7/12) column and the
-     image fills the right (5/12) column, top-aligned with the eyebrow.
+     Eyebrow, title, optional lead, optional actions, at the left edge of
+     whichever column it sits in.
      ------------------------------------------------------------------------ */
 
   .section-head { margin-bottom: var(--space-xl); }
@@ -141,6 +121,8 @@
     text-wrap: balance;
   }
 
+  .section-title:first-child { margin-top: 0; }
+
   .section-lead {
     margin-top: var(--space-md);
     max-width: var(--space-measure);
@@ -153,39 +135,8 @@
     margin-top: var(--space-lg);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-
-  /* ---------------------------------------------------------------------------
-     BAND CARD
-     The two feature bands (Our approach over video, the campaign on green)
-     share one card: title on the left, a gold hairline, then copy and action.
-     ------------------------------------------------------------------------ */
-
-  .band-card {
-    display: grid;
-    gap: var(--space-md);
-    padding: var(--space-lg);
-    border-radius: var(--radius-xl);
-  }
-
-  @media (min-width: 768px) {
-    .band-card { padding: var(--space-2xl); }
-  }
-
-  /* Side by side from 1024px, the same breakpoint as every other two-column
-     split on the page; below that the title stacks above the copy. */
-  @media (min-width: 1024px) {
-    .band-card {
-      grid-template-columns: 5fr 7fr;
-      align-items: center;
-      gap: 0;
-    }
-    .band-card-head { padding-right: var(--space-xl); }
-    .band-card-body {
-      padding-left: var(--space-xl);
-      border-left: 1px solid rgb(var(--color-accent-soft));
-    }
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
   }
 
   /* ===========================================================================
@@ -193,8 +144,7 @@
      ======================================================================== */
 
   /* One italic phrase dropped to a lower opacity inside an upright serif
-     line. Kept to the hero headline only, so it reads as a single signature
-     moment rather than a tic repeated on every heading. */
+     line. Kept to the hero headline only. */
   .em-soft {
     font-family: var(--font-display);
     font-style: italic;
@@ -213,8 +163,8 @@
   /* Green label — the default section eyebrow. 9.42:1. */
   .label-green { color: rgb(var(--color-green)); }
 
-  /* A short gold rule sitting under a section eyebrow. Ornament, so it is
-     never the only thing carrying meaning. */
+  /* A short gold rule before a section eyebrow. Ornament, so it is never the
+     only thing carrying meaning. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -237,7 +187,9 @@
   }
 
   /* ===========================================================================
-     BUTTONS
+     BUTTONS AND LINKS
+     One solid button per section for the main action; everything secondary is
+     an underlined text link with an arrow.
      ======================================================================== */
 
   .btn {
@@ -247,7 +199,7 @@
     gap: var(--space-2xs);
     min-height: 44px;
     padding-inline: var(--space-lg);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-sm);
     font-family: var(--font-body);
     font-size: var(--text-body-sm);
     font-weight: var(--weight-medium);
@@ -255,16 +207,10 @@
     white-space: nowrap;
     cursor: pointer;
     transition:
-      transform var(--duration-hover) var(--ease-overshoot),
       background-color var(--duration-hover) var(--ease-standard),
-      color var(--duration-hover) var(--ease-standard);
+      color var(--duration-hover) var(--ease-standard),
+      border-color var(--duration-hover) var(--ease-standard);
   }
-
-  .btn:hover { transform: scale(var(--motion-scale-hover)); }
-  .btn:active { transform: scale(var(--motion-scale-tap)); transition-duration: var(--duration-fast); }
-
-  /* Glass button: the fill lifts slightly on hover, matching hover:bg-white/5 */
-  .btn-glass:hover { background-color: var(--glass-hover-fill); }
 
   /* Primary action. Green rather than ink — one colour that means "this is the
      thing to click", used nowhere decorative. 13.1:1 with ivory text. */
@@ -275,15 +221,16 @@
 
   .btn-solid:hover { background-color: rgb(var(--color-green)); }
 
-  /* Secondary action on a dark or photographic ground. */
-  .btn-gold {
-    background-color: rgb(var(--color-accent));
-    color: rgb(var(--color-background));
+  /* Ivory button, for the hero footage and the dark campaign band. */
+  .btn-light {
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-green-deep));
+    border: 1px solid rgb(var(--color-green) / 0.2);
   }
 
-  .btn-gold:hover { background-color: rgb(var(--color-accent-soft)); color: rgb(var(--color-green-deep)); }
+  .btn-light:hover { background-color: rgb(var(--color-green-wash)); }
 
-  /* Outlined green, for the lower-commitment action sitting beside a primary. */
+  /* Outlined green — kept for the sticky mobile bar and the menu drawer. */
   .btn-outline {
     background-color: transparent;
     color: rgb(var(--color-green));
@@ -295,8 +242,27 @@
     border-color: rgb(var(--color-green) / 0.6);
   }
 
-  .btn-icon { display: inline-block; transition: transform var(--duration-hover) var(--ease-overshoot); }
-  .btn:hover .btn-icon { transform: translateX(3px); }
+  .btn-icon { display: inline-block; transition: transform var(--duration-hover) var(--ease-standard); }
+  .btn:hover .btn-icon { transform: translateX(2px); }
+
+  /* Secondary action: underlined text with a trailing arrow. 44px tall so it
+     is still a full tap target. */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: 44px;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-semibold);
+    color: rgb(var(--color-green));
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--color-green) / 0.35);
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--duration-hover) var(--ease-standard);
+  }
+
+  .link-arrow:hover { text-decoration-color: rgb(var(--color-green)); }
+  .link-arrow svg { width: 16px; height: 16px; flex-shrink: 0; }
 
   /* ===========================================================================
      NAVIGATION
@@ -314,20 +280,17 @@
     border-radius: var(--radius-full);
   }
 
-  /* Footer navigation. Same 44px floor as everything else — this rule was lost
-     in an earlier rewrite and the links silently dropped to 21px tall. */
   .footer-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     min-width: 44px;
     font-size: var(--text-body-sm);
-    color: rgb(var(--color-ink) / var(--text-muted));
-    transition: color var(--duration-hover) var(--ease-standard),
-                transform var(--duration-hover) var(--ease-standard);
+    color: rgb(var(--color-ink) / var(--text-body));
+    transition: color var(--duration-hover) var(--ease-standard);
   }
 
-  .footer-link:hover { color: rgb(var(--color-green)); transform: translateX(3px); }
+  .footer-link:hover { color: rgb(var(--color-green)); }
 
   .nav-burger {
     display: inline-flex;
@@ -377,8 +340,6 @@
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-left: 1px solid rgb(var(--color-ink) / 0.12);
-    /* Matches the conditional-element spec: scale + blur + slide, not a slide
-       alone. */
     opacity: 0;
     transform: translateX(24px) scale(0.96);
     filter: blur(8px);
@@ -409,109 +370,69 @@
   .drawer-link:hover { background-color: var(--glass-hover-fill); color: rgb(var(--color-ink)); }
 
   /* ===========================================================================
-     CARDS
+     MEDIA FRAME
+     Photos and the approach video sit in plain frames with a slight radius.
      ======================================================================== */
 
-  .card {
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--radius-xl);
-    transition: transform var(--duration-hover) var(--ease-overshoot);
+  .frame {
+    overflow: hidden;
+    border-radius: var(--radius-sm);
   }
 
-  .card:hover, .card:focus-visible { transform: translateY(-6px); }
-  .card:active { transform: translateY(-2px); transition-duration: var(--duration-fast); }
-
-  .card-media-wrap { position: relative; overflow: hidden; }
-
-  .card-media {
+  .frame > img,
+  .frame > video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--duration-card-zoom) var(--ease-standard);
   }
 
-  .card:hover .card-media, .card:focus-visible .card-media {
-    transform: scale(var(--motion-scale-zoom));
-  }
+  /* ===========================================================================
+     COURSE CARDS — flat: picture, meta line, title, summary
+     ======================================================================== */
 
-  /* Scrims lighten rather than darken here. Overlaid copy is dark ink on a
-     light page, so it needs the image beneath it lifted toward the ivory
-     ground — the inverse of what the dark build needed. */
-  .media-scrim {
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(to top, rgb(var(--color-background) / 0.45), transparent 60%);
-    pointer-events: none;
-  }
-
-  /* A pool centred behind a centred card, so the footage stays vivid at the
-     band's edges. Alphas are measured against the real clip, not guessed. */
-  .media-scrim--center {
-    background-image: radial-gradient(
-      ellipse 70% 60% at 50% 50%,
-      rgb(var(--color-background) / 0.75) 0%,
-      rgb(var(--color-background) / 0.55) 50%,
-      transparent 100%
-    );
-  }
-
-  .card-body {
+  .course {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
-    padding: var(--space-md);
   }
 
-  @media (min-width: 768px) {
-    .card-body { padding: var(--space-lg); }
+  /* Side by side, the four cards share row tracks, so a tag line that wraps
+     to two lines in one card doesn't knock its title out of line with the
+     others. Browsers without subgrid keep the plain column above. */
+  @supports (grid-template-rows: subgrid) {
+    .course {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-xs);
+    }
   }
 
-  .card-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-full);
-    background-color: rgb(var(--color-green-wash));
-    color: rgb(var(--color-green));
-    flex-shrink: 0;
-    transition:
-      transform var(--duration-hover) var(--ease-overshoot),
-      background-color var(--duration-hover) var(--ease-standard),
-      color var(--duration-hover) var(--ease-standard);
+  .course .frame img { transition: transform var(--duration-card-zoom) var(--ease-standard); }
+  .course:hover .frame img,
+  .course:focus-visible .frame img { transform: scale(var(--motion-scale-zoom)); }
+
+  .course-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
   }
 
-  .card:hover .card-arrow {
-    transform: translate(3px, -3px);
-    background-color: rgb(var(--color-green-deep));
-    color: rgb(var(--color-background));
-  }
+  .course-meta svg { width: 16px; height: 16px; flex-shrink: 0; color: rgb(var(--color-green)); }
 
-  /* Explicit textual CTA on each card. An arrow glyph alone is not a legible
-     call to action — the words are what convert. */
-  .card-action {
-    margin-top: auto;
-    padding-top: var(--space-sm);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3xs);
-    font-size: var(--text-body-sm);
-    font-weight: var(--weight-semibold);
-    color: rgb(var(--color-green));
-  }
+  .course h3 { transition: color var(--duration-hover) var(--ease-standard); }
+  .course:hover h3 { color: rgb(var(--color-green)); }
 
-  .card-action span { transition: transform var(--duration-hover) var(--ease-overshoot); }
-  .card:hover .card-action span { transform: translateX(3px); }
-
-  /* Small factual chips on a card — duration, ages, days. */
+  /* Small factual chips — the Jumu'ah timings, and the "Coming soon" badge. */
   .chip {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3xs);
     padding: 3px var(--space-2xs);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-sm);
     background-color: rgb(var(--color-green-wash));
     color: rgb(var(--color-green));
     font-size: var(--text-label);
@@ -526,26 +447,98 @@
   }
 
   /* ===========================================================================
-     LIST ROWS  (services, contact)
+     LOCATIONS TABLE
+     Branches as ruled columns, like a timetable; the branch that is not open
+     yet is shaded.
      ======================================================================== */
 
-  .row {
-    display: grid;
-    gap: var(--space-3xs);
-    padding-block: var(--space-md);
-    border-bottom: 1px solid rgb(var(--color-ink) / 0.1);
-  }
+  .loc-table { display: grid; }
 
-  .row:first-child { padding-top: 0; }
-
-  /* Contact details: label/value pairs laid out as columns under a hairline. */
-  .detail {
+  .loc {
     display: grid;
     align-content: start;
+    justify-items: center;
     gap: var(--space-3xs);
-    padding-top: var(--space-sm);
+    padding: var(--space-md);
+    text-align: center;
+  }
+
+  .loc + .loc { border-top: 1px solid rgb(var(--color-ink) / 0.1); }
+
+  .loc-head {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2xs);
+    margin-bottom: var(--space-xs);
+  }
+
+  .loc-head svg { width: 20px; height: 20px; color: rgb(var(--color-accent)); }
+
+  .loc-time {
+    margin-top: var(--space-xs);
+    font-size: var(--text-body-sm);
+    color: rgb(var(--color-ink));
+  }
+
+  .loc--soon { background-color: rgb(var(--color-green-wash)); }
+
+  @media (min-width: 768px) {
+    .loc-table { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .loc + .loc { border-top: 0; border-left: 1px solid rgb(var(--color-ink) / 0.1); }
+  }
+
+  /* ===========================================================================
+     RULED COLUMNS — the three enrolment steps
+     ======================================================================== */
+
+  .cols-ruled { display: grid; }
+
+  .cols-ruled > * { padding-block: var(--space-md); }
+  .cols-ruled > * + * { border-top: 1px solid rgb(var(--color-ink) / 0.12); }
+
+  @media (min-width: 768px) {
+    .cols-ruled { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-ruled > * { padding-block: 0; padding-inline: var(--space-lg); }
+    .cols-ruled > :first-child { padding-left: 0; }
+    .cols-ruled > :last-child { padding-right: 0; }
+    .cols-ruled > * + * { border-top: 0; border-left: 1px solid rgb(var(--color-ink) / 0.12); }
+  }
+
+  /* ===========================================================================
+     EVENT LIST — the prayer services: when on the left, what on the right
+     ======================================================================== */
+
+  .event-list { border-bottom: 1px solid rgb(var(--color-ink) / 0.1); }
+
+  .event {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-md);
     border-top: 1px solid rgb(var(--color-ink) / 0.1);
   }
+
+  @media (min-width: 640px) {
+    .event {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-lg);
+    }
+  }
+
+  /* ===========================================================================
+     CONTACT DETAILS — stacked label/value pairs, behind a rule on desktop
+     ======================================================================== */
+
+  /* A rule separates the details from the copy above when stacked, and turns
+     into a vertical rule beside it once there are two columns. */
+  .details {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgb(var(--color-ink) / 0.12);
+  }
+
+  .detail { display: grid; gap: var(--space-3xs); }
 
   /* Detail values are standalone links, not links inside a sentence, so the
      44px minimum applies to them. */
@@ -553,6 +546,15 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    .details {
+      padding-top: 0;
+      border-top: 0;
+      padding-left: var(--space-2xl);
+      border-left: 1px solid rgb(var(--color-ink) / 0.12);
+    }
   }
 
   /* ===========================================================================
@@ -576,8 +578,7 @@
   }
 
   /* ===========================================================================
-     DARK BANDS — campaign and footer
-     Two deep-green sections that anchor the ends of an otherwise pale page.
+     DARK BAND — the campaign
      Text roles are redeclared here rather than set inline.
      ======================================================================== */
 
@@ -590,15 +591,20 @@
   .on-dark .section-lead { color: rgb(var(--color-background) / 0.85); }
   .on-dark .text-muted { color: rgb(var(--color-background) / 0.7); }
   .on-dark .label { color: rgb(var(--color-accent-soft)); }
-  .on-dark .rule-h { background-color: rgb(var(--color-background) / 0.18); }
 
-  .on-dark .footer-link { color: rgb(var(--color-background) / 0.75); }
-  .on-dark .footer-link:hover { color: rgb(var(--color-accent-soft)); }
+  /* ===========================================================================
+     FOOTER — light, on the same sage as the banded sections
+     ======================================================================== */
+
+  .site-footer {
+    background-color: rgb(var(--color-green-wash));
+    border-top: 1px solid rgb(var(--color-ink) / 0.1);
+    padding-inline: var(--space-margin-mobile);
+    padding-block: var(--space-2xl);
+  }
 
   /* ===========================================================================
      ANNOUNCEMENT BAR
-     Open house is the single most time-sensitive thing on the page and was
-     previously buried mid-scroll. It now sits above the fold.
      ======================================================================== */
 
   .announce {
@@ -632,7 +638,7 @@
   .announce a:hover { color: rgb(var(--color-background)); }
 
   /* ===========================================================================
-     TRUST STRIP — the reasons to believe, stated plainly
+     TRUST STRIP — under the hero copy, over the footage, so full-strength ink
      ======================================================================== */
 
   .trust {
@@ -648,7 +654,8 @@
     align-items: center;
     gap: var(--space-2xs);
     font-size: var(--text-body-sm);
-    color: rgb(var(--color-ink) / var(--text-muted));
+    font-weight: var(--weight-medium);
+    color: rgb(var(--color-ink));
   }
 
   .trust-item svg {
@@ -659,42 +666,7 @@
   }
 
   /* ===========================================================================
-     ENROLMENT STEPS
-     Removing uncertainty about "what happens if I get in touch" is the single
-     biggest lever on whether a family makes contact at all.
-     ======================================================================== */
-
-  /* align-content: start — the steps sit in a row and stretch to the tallest,
-     and without it the spare height spreads between the rows inside each card,
-     leaving the three headings at different heights. */
-  .step {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--space-2xs);
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    background-color: rgb(var(--color-green-wash) / 0.55);
-  }
-
-  .step-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-full);
-    background-color: rgb(var(--color-green-deep));
-    color: rgb(var(--color-background));
-    font-family: var(--font-display);
-    font-size: var(--text-body-md);
-    line-height: 1;
-  }
-
-  /* ===========================================================================
      STICKY MOBILE CTA
-     On a phone the nav collapses into a burger, so the two actions that matter
-     — call, and enquire — stay permanently reachable at the thumb.
      ======================================================================== */
 
   .mobile-cta {

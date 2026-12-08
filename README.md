@@ -107,7 +107,7 @@ src/
   input.css                Tailwind entry point
   styles/tokens.css        design tokens: every colour, size and spacing value
   styles/base.css          element defaults
-  styles/components.css    buttons, cards, glass panels, menu, footer…
+  styles/components.css    buttons, course cards, glass nav bar, menu, footer…
   styles/motion.css        animation styles, including reduced-motion support
 scripts/                   build, image/video optimisation and local servers
 tailwind.config.js         maps Tailwind utilities onto the tokens; no raw values

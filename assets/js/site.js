@@ -59,7 +59,7 @@
       venue: 'Waverley Primary School',
       address: '105 The Ride, Enfield EN3 7DL',
       days: 'Saturday & Sunday',
-      time: '9:30am – 12:30pm',
+      time: '9:30am-12:30pm',
       status: 'open',
     },
     {
@@ -67,13 +67,13 @@
       venue: 'Pioneer Hall',
       address: '11 Ware Road, Hertford SG13 7DZ',
       days: 'Saturday & Sunday',
-      time: '10:00am – 1:00pm',
+      time: '10:00am-1:00pm',
       status: 'open',
     },
     {
       name: 'Cheshunt',
       status: 'coming-soon',
-      note: 'A new branch is on its way — details to follow.',
+      note: 'A new branch is on its way - details to follow.',
     },
   ];
 
@@ -108,84 +108,64 @@
 
   function courseCard(course) {
     var base = '/assets/img/' + course.image;
-    var chips = course.chips
-      .map(function (c, i) {
-        // First chip is the duration, which is the fact people scan for.
-        return '<span class="chip' + (i === 0 ? ' chip-gold' : '') + '">' + esc(c) + '</span>';
-      })
-      .join('');
 
     return (
-      '<a class="liquid-glass card rounded-xl" href="#enrol" data-motion="fade" ' +
+      '<a class="course" href="#enrol" data-motion="fade" ' +
       'aria-label="' + esc(course.title) + ', enquire about this course">' +
-        '<div class="card-media-wrap aspect-[4/3]">' +
+        '<div class="frame aspect-[4/3]">' +
           '<img src="' + base + '-560.jpg" ' +
                'srcset="' + base + '-560.webp 560w, ' + base + '-1120.webp 1120w" ' +
-               'sizes="(min-width: 768px) 30vw, 100vw" ' +
+               'sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" ' +
                'width="' + course.width + '" height="' + course.height + '" ' +
-               'loading="lazy" decoding="async" alt="' + esc(course.alt) + '" class="card-media">' +
-          '<div class="media-scrim" aria-hidden="true"></div>' +
+               'loading="lazy" decoding="async" alt="' + esc(course.alt) + '">' +
         '</div>' +
-        '<div class="card-body">' +
-          '<div class="flex items-start justify-between gap-sm">' +
-            '<h3 class="font-display text-title text-strong">' + esc(course.title) + '</h3>' +
-            '<span class="card-arrow" aria-hidden="true">' +
-              '<svg class="h-4 w-4"><use href="#i-arrow-up-right"/></svg>' +
-            '</span>' +
-          '</div>' +
-          '<div class="flex flex-wrap gap-3xs">' + chips + '</div>' +
-          '<p class="text-body-sm text-body">' + esc(course.body) + '</p>' +
-          '<span class="card-action">Enquire about this course <span aria-hidden="true">&rarr;</span></span>' +
-        '</div>' +
+        '<p class="course-meta label">' +
+          '<span>' + course.chips.map(function (c) {
+            return '<span class="whitespace-nowrap">' + esc(c) + '</span>';
+          }).join(' &middot; ') + '</span>' +
+          '<svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg>' +
+        '</p>' +
+        '<h3 class="font-display text-title text-strong">' + esc(course.title) + '</h3>' +
+        '<p class="text-body-sm text-body">' + esc(course.body) + '</p>' +
       '</a>'
     );
   }
 
-  function locationCard(location) {
-    var body =
-      location.status === 'coming-soon'
-        ? '<p class="text-body-sm text-body flex items-center gap-3xs">' +
-            '<svg class="h-4 w-4 flex-shrink-0" aria-hidden="true"><use href="#i-pin"/></svg>' +
-            esc(location.note) +
-          '</p>'
-        : '<p class="text-body-sm text-body flex items-center gap-3xs">' +
-            '<svg class="h-4 w-4 flex-shrink-0" aria-hidden="true"><use href="#i-pin"/></svg>' +
-            esc(location.venue) + ', ' + esc(location.address) +
-          '</p>' +
-          '<p class="text-body-sm text-body flex items-center gap-3xs">' +
-            '<svg class="h-4 w-4 flex-shrink-0" aria-hidden="true"><use href="#i-calendar"/></svg>' +
-            esc(location.days) + ', ' + esc(location.time) +
-          '</p>';
-
-    var badge =
-      location.status === 'coming-soon' ? '<span class="chip chip-gold">Coming soon</span>' : '';
+  function locationColumn(location) {
+    var soon = location.status === 'coming-soon';
+    var body = soon
+      ? '<p class="text-body-sm text-body">' + esc(location.note) + '</p>'
+      : '<p class="text-body-sm font-semibold text-strong">' + esc(location.venue) + '</p>' +
+        '<p class="text-body-sm text-body">' + esc(location.address) + '</p>' +
+        '<p class="loc-time">' + esc(location.days) + '<br>' + esc(location.time) + '</p>';
 
     return (
-      '<div class="liquid-glass card rounded-xl" data-motion="fade">' +
-        '<div class="card-body">' +
-          '<div class="flex items-start justify-between gap-sm">' +
-            '<h3 class="font-display text-title text-strong">' + esc(location.name) + '</h3>' +
-            badge +
-          '</div>' +
-          body +
+      '<div class="loc' + (soon ? ' loc--soon' : '') + '" data-motion="fade">' +
+        '<div class="loc-head">' +
+          '<svg aria-hidden="true"><use href="#i-pin"/></svg>' +
+          '<h3 class="font-display text-title text-strong">' + esc(location.name) + '</h3>' +
+          (soon ? '<span class="chip chip-gold">Coming soon</span>' : '') +
         '</div>' +
+        body +
       '</div>'
     );
   }
 
   function serviceRow(service) {
     var times = service.times
-      ? '<ul class="flex flex-wrap gap-3xs">' +
+      ? '<ul class="mt-xs flex flex-wrap gap-3xs">' +
           service.times.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') +
         '</ul>'
       : '';
 
     return (
-      '<li class="row" data-motion="fade">' +
-        '<h3 class="font-display text-title text-strong">' + esc(service.title) + '</h3>' +
+      '<li class="event" data-motion="fade">' +
         '<p class="label">' + esc(service.when) + '</p>' +
-        times +
-        '<p class="text-body-sm text-body">' + esc(service.body) + '</p>' +
+        '<div>' +
+          '<h3 class="font-display text-title text-strong">' + esc(service.title) + '</h3>' +
+          times +
+          '<p class="mt-xs text-body-sm text-body">' + esc(service.body) + '</p>' +
+        '</div>' +
       '</li>'
     );
   }
@@ -198,7 +178,7 @@
     if (list) list.innerHTML = SERVICES.map(serviceRow).join('');
 
     var locations = document.getElementById('locations-grid');
-    if (locations) locations.innerHTML = LOCATIONS.map(locationCard).join('');
+    if (locations) locations.innerHTML = LOCATIONS.map(locationColumn).join('');
 
     var year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());

@@ -155,10 +155,9 @@
     to   { opacity: 1; }
   }
 
-  /* Hover and press feedback loses its scale, keeps its colour change. */
-  .btn:hover, .btn:active,
-  .card:hover, .card:focus-visible, .card:active,
-  .card:hover .card-media, .card:focus-visible .card-media {
+  /* Hover feedback loses its movement and zoom, keeps its colour change. */
+  .btn:hover .btn-icon,
+  .course:hover .frame img, .course:focus-visible .frame img {
     transform: none !important;
   }
 
