@@ -69,19 +69,19 @@
     margin-inline: auto;
   }
 
-  /* Padding stacks at section boundaries — adjacent sections produce double
-     this value as the visible gap, so the step down from 5xl/3xl keeps the
-     rhythm generous without forcing a screen of empty scrolling between
-     every band. */
+  /* Padding stacks at section boundaries, so adjacent sections show double
+     this value as the gap between them: 64px on phones, 96px from 768px up.
+     That stays clearly larger than the 48px between a header and its own
+     content, so sections still read as separate without dead scrolling. */
   .section {
     position: relative;
     overflow: hidden;
     padding-inline: var(--space-margin-mobile);
-    padding-block: var(--space-xl);
+    padding-block: var(--space-lg);
   }
 
   @media (min-width: 768px) {
-    .section { padding-block: var(--space-2xl); }
+    .section { padding-block: var(--space-xl); }
   }
 
   /* ---------------------------------------------------------------------------
@@ -130,10 +130,6 @@
 
   .section-head { margin-bottom: var(--space-xl); }
   .section-head:last-child { margin-bottom: 0; }
-
-  @media (min-width: 768px) {
-    .section-head { margin-bottom: var(--space-2xl); }
-  }
 
   .section-title {
     margin-top: var(--space-sm);
@@ -542,9 +538,18 @@
 
   .row:first-child { padding-top: 0; }
 
-  /* Contact values are standalone links, not links inside a sentence, so the
+  /* Contact details: label/value pairs laid out as columns under a hairline. */
+  .detail {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3xs);
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgb(var(--color-ink) / 0.1);
+  }
+
+  /* Detail values are standalone links, not links inside a sentence, so the
      44px minimum applies to them. */
-  .row a {
+  .detail a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

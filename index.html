@@ -237,7 +237,7 @@
 <!-- =========================================================================
      SECTION 5 — FEATURED MEDIA  (mosque interior, not more Qur'an footage)
      ====================================================================== -->
-<section class="relative flex min-h-[560px] flex-col justify-center overflow-hidden px-margin-mobile py-3xl md:min-h-[78vh]" data-motion="rise">
+<section class="relative overflow-hidden px-margin-mobile py-2xl md:py-3xl" data-motion="rise">
   <video class="absolute inset-0 h-full w-full object-cover" muted autoplay loop playsinline preload="metadata"
          poster="/assets/video/mosque-dome-poster.jpg" aria-hidden="true" tabindex="-1"
          src="/assets/video/mosque-dome.mp4"></video>
@@ -320,34 +320,36 @@
         <ul id="services-list" data-motion-stagger></ul>
       </div>
 
-      <figure class="aspect-[4/3] overflow-hidden rounded-xl lg:col-span-5" data-motion="media">
-        <img src="/assets/img/service-jumuah-560.jpg"
-             srcset="/assets/img/service-jumuah-560.webp 560w, /assets/img/service-jumuah-1120.webp 1120w"
-             sizes="(min-width: 1024px) 40vw, 100vw"
-             width="560" height="496" loading="lazy" decoding="async"
-             alt="Congregation gathered for Jumuah prayers at the Huntingdon Suite in Cheshunt"
-             class="h-full w-full object-cover">
-      </figure>
-    </div>
+      <div class="lg:col-span-5">
+        <figure class="aspect-[4/3] overflow-hidden rounded-xl" data-motion="media">
+          <img src="/assets/img/service-jumuah-560.jpg"
+               srcset="/assets/img/service-jumuah-560.webp 560w, /assets/img/service-jumuah-1120.webp 1120w"
+               sizes="(min-width: 1024px) 40vw, 100vw"
+               width="560" height="496" loading="lazy" decoding="async"
+               alt="Congregation gathered for Jumuah prayers at the Huntingdon Suite in Cheshunt"
+               class="h-full w-full object-cover">
+        </figure>
 
-    <dl class="mt-3xl grid grid-cols-2 gap-md md:grid-cols-4 md:gap-lg" data-motion-stagger>
-      <div class="stat" data-motion="fade">
-        <dd class="stat-value"><span data-count-to="2">0</span> <span class="stat-unit">years</span></dd>
-        <dt class="label">Sanatayn course</dt>
+        <dl class="mt-xl grid grid-cols-2 gap-md md:grid-cols-4 md:gap-lg lg:grid-cols-2" data-motion-stagger>
+          <div class="stat" data-motion="fade">
+            <dd class="stat-value"><span data-count-to="2">0</span> <span class="stat-unit">years</span></dd>
+            <dt class="label">Sanatayn course</dt>
+          </div>
+          <div class="stat" data-motion="fade">
+            <dd class="stat-value"><span data-count-to="6">0</span> <span class="stat-unit">years</span></dd>
+            <dt class="label">Aalimiyyah course</dt>
+          </div>
+          <div class="stat" data-motion="fade">
+            <dd class="stat-value"><span data-count-to="5">0</span><span class="stat-unit">+</span></dd>
+            <dt class="label">Open to ages</dt>
+          </div>
+          <div class="stat" data-motion="fade">
+            <dd class="stat-value"><span data-count-to="3">0</span></dd>
+            <dt class="label">Prayer services</dt>
+          </div>
+        </dl>
       </div>
-      <div class="stat" data-motion="fade">
-        <dd class="stat-value"><span data-count-to="6">0</span> <span class="stat-unit">years</span></dd>
-        <dt class="label">Aalimiyyah course</dt>
-      </div>
-      <div class="stat" data-motion="fade">
-        <dd class="stat-value"><span data-count-to="5">0</span><span class="stat-unit">+</span></dd>
-        <dt class="label">Open to ages</dt>
-      </div>
-      <div class="stat" data-motion="fade">
-        <dd class="stat-value"><span data-count-to="3">0</span></dd>
-        <dt class="label">Prayer services</dt>
-      </div>
-    </dl>
+    </div>
   </div>
 </section>
 
@@ -428,67 +430,44 @@
       <h2 class="section-title">Our doors are always open</h2>
       <p class="section-lead">
         Any questions about courses, intake dates, fees or our teachers &mdash; send us
-        a message below, call, or simply come along on a weekend morning.
+        a message, call, or simply come along on a weekend morning.
       </p>
-    </div>
-
-    <div class="grid grid-cols-1 gap-xl lg:grid-cols-12">
-      <!-- ---------------- CONTACT FORM ---------------- -->
-      <div class="lg:col-span-7" data-motion="fade" data-motion-delay="220">
-        <div class="liquid-glass card rounded-xl">
-          <div class="card-body">
-            <h3 class="font-display text-title text-strong">Send us a message</h3>
-            <p class="text-body-sm text-body">
-              Tell us about courses, intake dates, fees or our teachers using our contact
-              form &mdash; it opens in a new tab, and we will get back to you as soon as we can.
-            </p>
-            <a class="btn btn-solid mt-sm" href="https://docs.google.com/forms/d/1IBcWP9u5qmDB-2ICA8XyjOBBbgHBGOTaBXAhI859yYQ/viewform"
-               target="_blank" rel="noopener noreferrer">
-              Open the contact form
-              <span class="btn-icon" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-arrow-up-right"/></svg></span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ---------------- QUICK CONTACT + DETAILS ---------------- -->
-      <div class="lg:col-span-5">
-        <div class="flex flex-wrap gap-xs" data-motion="fade" data-motion-delay="260">
-          <a class="btn btn-outline" href="tel:+447904873979">
-            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"/></svg>
-            Call 07904 873979
-          </a>
-          <a class="btn btn-outline" href="mailto:info@tahiracademytrust.org">Email us</a>
-        </div>
-
-        <dl class="mt-lg" data-motion-stagger>
-          <div class="row" data-motion="fade">
-            <dt class="label">Classes &amp; open house</dt>
-            <dd class="text-body-md text-strong">Enfield &amp; Hertford</dd>
-            <dd class="text-body-md"><a class="font-semibold text-green underline underline-offset-4" href="#locations">See Our Locations</a></dd>
-          </div>
-          <div class="row" data-motion="fade">
-            <dt class="label">Registered address</dt>
-            <dd class="text-body-md text-strong">105 The Ride, Enfield EN3 7DL, United Kingdom</dd>
-          </div>
-          <div class="row" data-motion="fade">
-            <dt class="label">Prayer venue</dt>
-            <dd class="text-body-md text-strong">Huntingdon Suite, Broxbourne Council, Cheshunt, Herts EN8 9XQ &mdash; parking available</dd>
-          </div>
-          <div class="row" data-motion="fade">
-            <dt class="label">Email</dt>
-            <dd class="text-body-md"><a class="font-semibold text-green underline underline-offset-4" href="mailto:info@tahiracademytrust.org">info@tahiracademytrust.org</a></dd>
-          </div>
-        </dl>
+      <div class="section-actions">
+        <a class="btn btn-solid" href="https://docs.google.com/forms/d/1IBcWP9u5qmDB-2ICA8XyjOBBbgHBGOTaBXAhI859yYQ/viewform"
+           target="_blank" rel="noopener noreferrer">
+          Open the contact form
+          <span class="btn-icon" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-arrow-up-right"/></svg></span>
+        </a>
+        <a class="btn btn-outline" href="tel:+447904873979">Call 07904 873979</a>
       </div>
     </div>
+
+    <dl class="grid grid-cols-1 gap-x-lg gap-y-md sm:grid-cols-2 lg:grid-cols-4" data-motion-stagger>
+      <div class="detail" data-motion="fade">
+        <dt class="label">Email</dt>
+        <dd class="text-body-md"><a class="font-semibold text-green underline underline-offset-4" href="mailto:info@tahiracademytrust.org">info@tahiracademytrust.org</a></dd>
+      </div>
+      <div class="detail" data-motion="fade">
+        <dt class="label">Classes &amp; open house</dt>
+        <dd class="text-body-md text-strong">Enfield &amp; Hertford</dd>
+        <dd class="text-body-md"><a class="font-semibold text-green underline underline-offset-4" href="#locations">See Our Locations</a></dd>
+      </div>
+      <div class="detail" data-motion="fade">
+        <dt class="label">Prayer venue</dt>
+        <dd class="text-body-md text-strong">Huntingdon Suite, Broxbourne Council, Cheshunt, Herts EN8 9XQ &mdash; parking available</dd>
+      </div>
+      <div class="detail" data-motion="fade">
+        <dt class="label">Registered address</dt>
+        <dd class="text-body-md text-strong">105 The Ride, Enfield EN3 7DL, United Kingdom</dd>
+      </div>
+    </dl>
   </div>
 </section>
 
 <!-- =========================================================================
      FOOTER
      ====================================================================== -->
-<footer class="on-dark mt-3xl px-margin-mobile py-2xl max-lg:pb-[calc(var(--space-2xl)+var(--space-mobile-cta)+env(safe-area-inset-bottom))]">
+<footer class="on-dark mt-lg md:mt-xl px-margin-mobile py-2xl max-lg:pb-[calc(var(--space-2xl)+var(--space-mobile-cta)+env(safe-area-inset-bottom))]">
   <div class="shell flex flex-col gap-lg md:flex-row md:items-start md:justify-between">
     <div>
       <div class="text-strong flex items-center gap-2xs">
